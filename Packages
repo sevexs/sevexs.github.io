@@ -169,6 +169,23 @@ Description: 苏苏的日月开关，备份使用
 Name: SuCollection
 Author: SuSu
 
+Package: com.xhwy.cellcorner
+Architecture: iphoneos-arm64e
+Version: 1.2.10
+Maintainer: 学海无涯
+Installed-Size: 544
+Depends: mobilesubstrate (>= 0.9.5000)
+Filename: debs/com.xhwy.cellcorner_1.2.10_iphoneos-arm64e.deb
+Size: 149888
+MD5sum: 0b6469bad50643d343e24f8fe87f4e85
+SHA1: 7f650f2e399257f2547b15cc51cf3b6d183c1797
+SHA256: 5c180d54bb4b0cae97da42c8714cd08ef080a0d3c65ea0ac5c736481c456bb6c
+SHA512: fd909dee34b4d677a310f51b78c6e57a9f2f141ae3ff21255c264882c474d8eebbcbc907e079e90e8329b9cc87bc39e9ca6ce780fcb33030622c62a9b4cb007e
+Section: 插件
+Description: 微信页面圆角
+Name: 页面圆角
+Author: 剑来
+
 Package: com.yuyi.qqaudio
 Architecture: iphoneos-arm64
 Version: 0.1-14+debug
