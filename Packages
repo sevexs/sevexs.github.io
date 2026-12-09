@@ -62,6 +62,21 @@ Description: 适用于红果短剧与红果漫剧，支持液态玻璃底栏、�
 Name: 红果净化
 Author: Junhong
 
+Package: com.0513.qqsvipqd
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: Developer
+Filename: debs/QQ会员自动签到_1.0.0_iphoneos-arm64.deb
+Size: 9010
+MD5sum: 8c487e5f6b1066d98a318fce955a0414
+SHA1: 44a30ecb1d0de7aff1d075beaa87d87e106832b1
+SHA256: 6ad8925c2c0feb0843dc6f3c10063ef5926ee9a06887ac2a1570efc1ef44b5d9
+SHA512: 4ca8c7f5e410afa6fd39294f06f54fe4e6f59b24f3fdd45b7b7d766861980e2ec95872b87bcb07548dd3ee1be5e694a2584daa213038d01355643b11eb3f2af0
+Section: 插件
+Description: QQ超级会员每日自动签到
+Name: QQ会员自动签到
+Author: 0513
+
 Package: com.be-huge.floating-view
 Architecture: iphoneos-arm64e
 Version: 1.5.8-5
