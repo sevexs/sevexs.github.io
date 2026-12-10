@@ -5,10 +5,17 @@
 由 scripts/make-index.sh 在 CI 中自动调用，保证每次 push 新 deb 后
 下载页与索引同步更新，无需手工维护。
 
-分类来源：scripts/categories.json
-  - groups[].packages  显式指定包标识（最高优先级）
-  - groups[].keywords  关键词兜底（匹配插件名 + 描述 + 包标识，忽略大小写）
-  - fallback           都没匹配上时的归类
+分类判定优先级（从上到下，命中即停）：
+  1. groups[].packages  —— 显式指定包标识
+  2. groups[].sections  —— deb 的 control 里 Section 字段命中该组声明的值
+  3. groups[].keywords  —— 关键词匹配（插件名 + 描述 + 包标识，忽略大小写）
+  4. deb 自带的 Section —— 非通用值（插件/Tweaks/...）时自动新建一个同名分类
+  5. fallback           —— 以上都没命中
+
+所以“自建分类”有两条路，都不用改脚本：
+  · 打包时在 control 里写  Section: 游戏增强   → 页面自动出现「游戏增强」分组
+  · 编辑 scripts/categories.json 加一个 name（可配 desc/sections/keywords）
+分组顺序：categories.json 里 groups 的顺序 → Section 自动发现的组（按插件数降序）→ fallback。
 
 用法：python3 scripts/make-debs-page.py
 可选环境变量：REPO_URL（默认 https://sevexs.github.io/）
@@ -54,31 +61,64 @@ def parse_deb822(text):
     return out
 
 
+DEFAULTS = {
+    "groups": [],
+    "fallback": "其他",
+    # 这些 Section 太泛，不作为分类名，交给关键词兜底
+    "generic_sections": ["", "插件", "Tweaks", "System", "Utilities", "其他", "杂项", "未知"],
+    # 是否允许用 deb 自带的 Section 自动新建分类
+    "auto_section": True,
+}
+
+
 def load_categories():
     if not os.path.isfile(CAT_PATH):
-        return {"groups": [], "fallback": "其他"}
+        return dict(DEFAULTS)
     try:
         with open(CAT_PATH, encoding="utf-8") as f:
             data = json.load(f)
     except Exception as e:
         print("categories.json 解析失败，退回单组模式: %s" % e, file=sys.stderr)
-        return {"groups": [], "fallback": "其他"}
-    data.setdefault("groups", [])
-    data.setdefault("fallback", "其他")
+        return dict(DEFAULTS)
+    for k, v in DEFAULTS.items():
+        data.setdefault(k, v)
     return data
 
 
 def classify(pkg, cats):
+    """返回 (分类名, 是否由 Section 自动发现)。"""
     ident = pkg["ident"]
+
+    # 1. 显式指定包标识
     for g in cats["groups"]:
         if ident in g.get("packages", []):
-            return g["name"]
+            return g["name"], False
+
+    sec = (pkg.get("section") or "").strip()
+    secl = sec.lower()
+
+    # 2. 分组里声明的 Section 值（也允许直接写分组名）
+    for g in cats["groups"]:
+        if g["name"].strip().lower() == secl:
+            return g["name"], False
+        for s in g.get("sections", []):
+            if s and s.strip().lower() == secl:
+                return g["name"], False
+
+    # 3. 关键词兜底
     text = (pkg["name"] + " " + pkg["desc"] + " " + ident).lower()
     for g in cats["groups"]:
         for kw in g.get("keywords", []):
             if kw and kw.lower() in text:
-                return g["name"]
-    return cats["fallback"]
+                return g["name"], False
+
+    # 4. deb 自带 Section → 自动新建分类
+    generic = {s.strip().lower() for s in cats.get("generic_sections", [])}
+    known = {g["name"] for g in cats["groups"]} | {cats["fallback"]}
+    if cats.get("auto_section") and sec and secl not in generic and sec not in known:
+        return sec, True
+
+    return cats["fallback"], False
 
 
 def human_size(n):
@@ -143,15 +183,33 @@ def main():
                 "url": REPO_URL + urllib.parse.quote(filename),
                 "ident": d["Package"],
                 "arch": d.get("Architecture", "").replace("iphoneos-", ""),
+                "section": d.get("Section", ""),
             }
         )
 
     cats = load_categories()
-    order = [g["name"] for g in cats["groups"]] + [cats["fallback"]]
+    groups_cfg = cats["groups"]
+    fallback = cats["fallback"]
+    order = [g["name"] for g in groups_cfg]
+    if fallback not in order:
+        order.append(fallback)
+
+    desc_map = {g["name"]: g.get("desc", "") for g in groups_cfg}
+    desc_map[fallback] = cats.get("fallback_desc", "")
 
     buckets = {}
+    auto_names = set()
     for p in pkgs:
-        buckets.setdefault(classify(p, cats), []).append(p)
+        name, is_auto = classify(p, cats)
+        buckets.setdefault(name, []).append(p)
+        if is_auto:
+            auto_names.add(name)
+
+    # Section 自动发现的分类排在 fallback 之前，按插件数降序
+    if auto_names:
+        autos = sorted(auto_names, key=lambda n: (-len(buckets[n]), n))
+        idx = order.index(fallback)
+        order = order[:idx] + autos + order[idx:]
 
     sections = []
     chips = []
@@ -162,11 +220,7 @@ def main():
         if not items:
             continue
         items.sort(key=lambda x: x["name"].lower())
-        desc = ""
-        for g in cats["groups"]:
-            if g["name"] == name:
-                desc = g.get("desc", "")
-                break
+        desc = desc_map.get(name, "")
         chips.append(
             '    <button class="chip" data-g="{n}">{n} <b>{c}</b></button>'.format(
                 n=html.escape(name), c=len(items)

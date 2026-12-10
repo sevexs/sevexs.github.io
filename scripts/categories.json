@@ -1,9 +1,14 @@
 {
-  "_comment": "插件分类配置。packages 为显式指定（优先），keywords 为关键词兜底，都没有则归入 fallback。新增插件时在这里加一条即可。",
+  "_comment": "插件分类配置。判定顺序：packages 显式 > sections（deb 的 Section 字段）> keywords 关键词 > deb 自带 Section 自动建组 > fallback。新增插件时，在对应组的 packages 里加包标识最稳；也可以什么都不改，只要 deb 的 control 里写了 Section: 你的分类名，页面会自动多出一个分类。",
+  "auto_section": true,
+  "generic_sections": ["插件", "Tweaks", "System", "Utilities", "其他", "杂项", "未知"],
+  "fallback": "其他工具",
+  "fallback_desc": "暂未归类的插件",
   "groups": [
     {
       "name": "QQ 增强",
       "desc": "QQ 功能扩展、自动化与防撤回",
+      "sections": ["QQ"],
       "keywords": ["qq"],
       "packages": [
         "com.0513.qqsvipqd",
@@ -15,6 +20,7 @@
     {
       "name": "分屏多任务",
       "desc": "分屏、悬浮窗与后台保活",
+      "sections": ["分屏", "多任务"],
       "keywords": ["分屏", "窗口", "悬浮", "split", "floating", "stheno"],
       "packages": [
         "com.be-huge.floating-view",
@@ -25,6 +31,7 @@
     {
       "name": "去广告净化",
       "desc": "去除广告、精简界面推送",
+      "sections": ["广告", "去广告", "净化"],
       "keywords": ["去广", "广告", "净化", "推送"],
       "packages": [
         "com.0513.hsh",
@@ -36,11 +43,11 @@
     {
       "name": "界面美化",
       "desc": "圆角、主题与视觉调整",
+      "sections": ["美化", "主题"],
       "keywords": ["圆角", "美化", "主题", "图标", "字体"],
       "packages": [
         "com.xhwy.cellcorner"
       ]
     }
-  ],
-  "fallback": "其他工具"
+  ]
 }
