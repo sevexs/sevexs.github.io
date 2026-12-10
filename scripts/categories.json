@@ -48,6 +48,26 @@
       "packages": [
         "com.xhwy.cellcorner"
       ]
+    },
+    {
+      "name": "WeChat",
+      "desc": "微信功能增强插件",
+      "sections": ["WeChat", "微信"],
+      "keywords": ["微信", "wechat", "com.tencent.xin"],
+      "packages": [
+        "com.0513.wx.mikotohelper",
+        "com.0513.wx.hbwechathelper",
+        "com.0513.wx.themebox",
+        "com.0513.wx.miyou",
+        "com.0513.wx.wcpulse",
+        "com.0513.wx.pkcwechattools",
+        "com.0513.wx.hang",
+        "com.0513.wx.xhwycellcorner",
+        "com.0513.wx.wcplugins",
+        "com.0513.wx.wclowhurdles",
+        "com.0513.wx.biaoqingg",
+        "com.0513.wx.emojibg"
+      ]
     }
   ]
 }

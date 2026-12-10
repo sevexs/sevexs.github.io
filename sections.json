@@ -15,6 +15,11 @@
         "local.amap.twotabs",
         "hongguofn.roothide"
       ]
+    },
+    {
+      "name": "WeChat",
+      "orig": "WeChat",
+      "pkgs": []
     }
   ]
 }
