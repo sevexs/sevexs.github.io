@@ -24,7 +24,6 @@ input#q:focus{border-color:#1f6feb}
 .dl{flex:0 0 auto;background:#1f6feb;color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px}
 footer{text-align:center;color:#6e7681;font-size:11.5px;margin-top:22px;line-height:1.8}
 footer a{color:#58a6ff;text-decoration:none}
-@media(prefers-color-scheme:light){}
 </style></head>
 <body>
 <header>
@@ -149,12 +148,12 @@ footer a{color:#58a6ff;text-decoration:none}
 </footer>
 <script>
 var q=document.getElementById('q'),list=document.getElementById('list');
-q.addEventListener('input',function(){
+if(q){q.addEventListener('input',function(){
   var v=q.value.trim().toLowerCase(),kids=list.children;
   for(var i=0;i<kids.length;i++){
     var t=kids[i].textContent.toLowerCase();
     kids[i].style.display=(!v||t.indexOf(v)>-1)?'':'none';
   }
-});
+});}
 </script>
 </body></html>
