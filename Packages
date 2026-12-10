@@ -95,23 +95,6 @@ Description: 分屏，不必太复杂，一切从简即可。
 Name: floatingView
 Author: be-huge
 
-Package: com.hang.qqzaixian
-Architecture: iphoneos-arm64
-Version: 1.0
-Maintainer: 航
-Installed-Size: 240
-Depends: mobilesubstrate (>= 0.9.5000)
-Filename: debs/com.hang.qqzaixian_1.0_iphoneos-arm64.deb
-Size: 28912
-MD5sum: 488f7a0f196d98c8c89b36dd1210f754
-SHA1: 6a0a3c095e366db050a5566fc07199633e5b0fe8
-SHA256: c1a03203a6db2fd5118e79151196f8dbc79c5c24d5b81b79be0bb997adcaf3a5
-SHA512: 1f71503c81298b652287989a4051dbb0f394181610b16338525b3717bf722b8050d70215a53762b0159e15f365bf7ee9b516c4b76bab1bfd836df875567cac82
-Section: 插件
-Description: 双指捏合
-Name: QQ设备模拟
-Author: 航
-
 Package: com.ming.qqgroupscan
 Architecture: iphoneos-arm64
 Version: 1.0.0-1+debug
@@ -201,39 +184,6 @@ Description: 微信页面圆角
 Name: 页面圆角
 Author: 剑来
 
-Package: com.yuyi.qqhook
-Architecture: iphoneos-arm64
-Version: 0.2.3
-Installed-Size: 216
-Depends: mobilesubstrate (>= 0.9.5000)
-Filename: debs/com.yuyi.qqhook_0.2.3_iphoneos-arm64.deb
-Size: 8138
-MD5sum: 80905c8658119047d1fbbd222bc995e7
-SHA1: a9fd8eb7e8dc82b020650ffbf964f26bb1157439
-SHA256: 3b289b09f967e734e7506de8350182c6cd53874dfb2f2e5a83b4b0a1cf07934f
-SHA512: c87cef307f9accd5622e278c2e9d5e2f477f7f346c67722b581498cd3d93db0605f526af6028c858cb40cd3a9ae1a48406140f841f035515d582e4a39c3d7e23
-Section: 插件
-Description: QQ部分界面透明
-Name: QQhook
-Author: 余忆
-
-Package: com.yuyi.qqurl
-Architecture: iphoneos-arm64
-Version: 0.0.1-1+debug
-Maintainer: yuyi
-Installed-Size: 168
-Depends: mobilesubstrate (>= 0.9.5000)
-Filename: debs/com.yuyi.qqurl_0.0.1-1_debug_iphoneos-arm64.deb
-Size: 3098
-MD5sum: b29a8c4cac38638d23f7181b23d4c85d
-SHA1: 69245fa82a532593cef9841aee8e6305d77a756d
-SHA256: b523dc550855a7f97d54a2a175657025f1c939bd1fc9d72bd802693655f7ceae
-SHA512: e7365b1c43e2bcad914e99da860a7b91c0205787bf599259d8f87e68e5f8864b469376cb3f347bbf44254ff75ce97c0140fb1b56e38075461233afa6369d646e
-Section: 插件
-Description: QQ外链强开
-Name: qqurl
-Author: yuyi
-
 Package: com.yuyi.screenshot
 Architecture: iphoneos-arm64
 Version: 0.1
@@ -250,25 +200,3 @@ Section: 插件
 Description: 截图套壳，好像是在QQ聊天记录双指或三指长按设置
 Name: Screenshot
 Author: yuyi
-
-Package: local.qqallinone.control
-Architecture: iphoneos-arm64
-Version: 9.3.78-1.58
-Maintainer: Hao
-Filename: debs/local.qqallinone.control_9.3.78-1.58_iphoneos-arm64.deb
-Size: 1602994
-MD5sum: c55cabdc4528b62b7cd596ac6b81e2eb
-SHA1: 807a466aa393bc1b9ed8720d90d078ed13943e3a
-SHA256: 89d2619d3853ec96460a1c1db5a403febdbee72afd3481aac12f25a9bc421737
-SHA512: 41ad14122c2cc180c7dce52a031ed89830ab91945dc7ccf849b08b5079039489cf64f1d6f2821352f2a41b754d18e679e42800a6301c75f085a019ed91c7d4a7
-Section: 插件
-Description: QQ 增强：防撤回、语音保存、点歌、文字转语音、机型模拟、空间去广告
- 面向 QQ 9.3.78 的增强插件。防撤回覆盖群主与管理员撤回他人消息；群聊语音可保存；
- 内置 254 套表情包模板，选中即用本人头像合成动图；支持点歌、文字转语音、
- 55 款 iPhone / iPad / iPod 机型模拟；QQ 空间去广告；素材与语音包独立存放，
- QQ 升级不丢。
- .
- 1.58：修滑动发涩、进群卡一下 —— 视图树扫描不再逐节点抛异常、类表改后台重建、群聊直接跳过读号、日志改后台落盘。
-Name: QQ彩虹糖
-Author: Hao
-Icon: file:///var/jb/Library/Application%20Support/QQRainbowCandy/icon.png
