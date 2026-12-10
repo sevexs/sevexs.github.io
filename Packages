@@ -253,17 +253,22 @@ Author: yuyi
 
 Package: local.qqallinone.control
 Architecture: iphoneos-arm64
-Version: 9.3.78-1.42
+Version: 9.3.78-1.58
 Maintainer: Hao
-Filename: debs/local.qqallinone.control_9.3.78-1.42_iphoneos-arm64.deb
-Size: 1400214
-MD5sum: 0a252407475f86287ac9e065998c7cfb
-SHA1: 7fa19a665eb02fd6d9dc559b1c64639b16ebed5d
-SHA256: 9f75f18c0c0c057b58c4aef8d124353c2abf17a1f026781c1e2d47360cf4742c
-SHA512: 1418a748e058e8848431b33ff6ec3684f0f742e7d1e3b9c48424da4c60a9a75bf95ffdf372c7037538668bff346207085a37dd957ad1e1a7f1645b95518cfc1c
+Filename: debs/local.qqallinone.control_9.3.78-1.58_iphoneos-arm64.deb
+Size: 1602994
+MD5sum: c55cabdc4528b62b7cd596ac6b81e2eb
+SHA1: 807a466aa393bc1b9ed8720d90d078ed13943e3a
+SHA256: 89d2619d3853ec96460a1c1db5a403febdbee72afd3481aac12f25a9bc421737
+SHA512: 41ad14122c2cc180c7dce52a031ed89830ab91945dc7ccf849b08b5079039489cf64f1d6f2821352f2a41b754d18e679e42800a6301c75f085a019ed91c7d4a7
 Section: 插件
-Description: QQ彩虹糖 1.42 · QQ 增强
- 防撤回（含群主/管理员撤回别人的消息）、群聊语音保存、点歌、文字转语音、模拟机型（55 款 iPhone / iPad / iPod）、QQ 空间去广告、数据目录独立存放，QQ 升级不丢素材与语音包。
+Description: QQ 增强：防撤回、语音保存、点歌、文字转语音、机型模拟、空间去广告
+ 面向 QQ 9.3.78 的增强插件。防撤回覆盖群主与管理员撤回他人消息；群聊语音可保存；
+ 内置 254 套表情包模板，选中即用本人头像合成动图；支持点歌、文字转语音、
+ 55 款 iPhone / iPad / iPod 机型模拟；QQ 空间去广告；素材与语音包独立存放，
+ QQ 升级不丢。
+ .
+ 1.58：修滑动发涩、进群卡一下 —— 视图树扫描不再逐节点抛异常、类表改后台重建、群聊直接跳过读号、日志改后台落盘。
 Name: QQ彩虹糖
 Author: Hao
 Icon: file:///var/jb/Library/Application%20Support/QQRainbowCandy/icon.png
