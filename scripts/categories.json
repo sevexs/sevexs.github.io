@@ -1,5 +1,5 @@
 {
-  "_comment": "插件分类配置。判定顺序：packages 显式 > sections（deb 的 Section 字段）> keywords 关键词 > deb 自带 Section 自动建组 > fallback。新增插件时，在对应组的 packages 里加包标识最稳；也可以什么都不改，只要 deb 的 control 里写了 Section: 你的分类名，页面会自动多出一个分类。",
+  "_comment": "插件分类配置。【想新建一个分类】最省事：在 groups 下面加一行 \"分类名\", （注意带逗号），例如 \"游戏增强\", 就会按顺序出现一个新分类；想写介绍就写成 {\"name\":\"游戏增强\",\"desc\":\"一句话介绍\",\"keywords\":[\"游戏\"]}。判定顺序：packages 显式 > sections（deb 的 Section 字段）> keywords 关键词 > deb 自带 Section 自动建组 > fallback。",
   "auto_section": true,
   "generic_sections": ["插件", "Tweaks", "System", "Utilities", "其他", "杂项", "未知"],
   "fallback": "其他工具",

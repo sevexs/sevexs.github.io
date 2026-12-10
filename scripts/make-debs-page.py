@@ -14,8 +14,9 @@
 
 所以“自建分类”有两条路，都不用改脚本：
   · 打包时在 control 里写  Section: 游戏增强   → 页面自动出现「游戏增强」分组
-  · 编辑 scripts/categories.json 加一个 name（可配 desc/sections/keywords）
+  · 编辑 scripts/categories.json：groups 里加一行 "游戏增强" 即可（想要描述/关键词再写成对象）
 分组顺序：categories.json 里 groups 的顺序 → Section 自动发现的组（按插件数降序）→ fallback。
+配置写坏（少逗号等）时会直接报错退出，debs.html 保留旧版本，不会生成半成品页面。
 
 用法：python3 scripts/make-debs-page.py
 可选环境变量：REPO_URL（默认 https://sevexs.github.io/）
@@ -72,16 +73,36 @@ DEFAULTS = {
 
 
 def load_categories():
+    """读取分类配置。返回 None 表示配置写坏了（调用方应停止生成、保留旧页面）。"""
     if not os.path.isfile(CAT_PATH):
         return dict(DEFAULTS)
     try:
         with open(CAT_PATH, encoding="utf-8") as f:
             data = json.load(f)
     except Exception as e:
-        print("categories.json 解析失败，退回单组模式: %s" % e, file=sys.stderr)
-        return dict(DEFAULTS)
+        print("categories.json 解析失败: %s" % e, file=sys.stderr)
+        print("→ 多半是少了逗号/引号。debs.html 保持旧版本不变，修好后重新 push 即可。", file=sys.stderr)
+        return None
     for k, v in DEFAULTS.items():
         data.setdefault(k, v)
+
+    # 允许 groups 里直接写字符串，等价于 {"name": "..."}，少写几个字段也不容易写错
+    groups = []
+    for g in data.get("groups", []):
+        if isinstance(g, str):
+            g = {"name": g}
+        if not isinstance(g, dict) or not str(g.get("name", "")).strip():
+            print("categories.json 里有无效分组，已跳过: %r" % (g,), file=sys.stderr)
+            continue
+        g["name"] = str(g["name"]).strip()
+        for key in ("keywords", "packages", "sections"):
+            v = g.get(key)
+            if isinstance(v, str):
+                g[key] = [v]
+            elif not isinstance(v, list):
+                g[key] = []
+        groups.append(g)
+    data["groups"] = groups
     return data
 
 
@@ -188,6 +209,8 @@ def main():
         )
 
     cats = load_categories()
+    if cats is None:
+        return 1
     groups_cfg = cats["groups"]
     fallback = cats["fallback"]
     order = [g["name"] for g in groups_cfg]
