@@ -38,17 +38,56 @@ sections=[s for s in sections if s['name']!=OTHER]
 txt=open('Packages',encoding='utf-8').read()
 SEP=chr(10)+chr(10); NL=chr(10)
 blocks=[b for b in txt.split(SEP) if b.strip()]
-# 解析每个包：包名 / 原分类 / 原始块
+# 解析每个包：包名 / 版本 / 原分类 / 原始块
 pkgs=[]
 for b in blocks:
     m=pkg=None
+    ver=''
+    arch=''
     cur=''
     for l in b.split(NL):
         if l.startswith('Package:'): pkg=l.split(':',1)[1].strip()
+        elif l.startswith('Version:') and not ver: ver=l.split(':',1)[1].strip()
+        elif l.startswith('Architecture:') and not arch: arch=l.split(':',1)[1].strip()
         elif l.startswith('Section:'):
             cur=l.split(':',1)[1].strip()
             if cur==OTHER_OUT: cur=OTHER   # 带前缀的兜底分类还原成「其它」
-    pkgs.append({'pkg':pkg,'sec':cur,'block':b})
+    pkgs.append({'pkg':pkg,'ver':ver,'arch':arch,'sec':cur,'block':b})
+
+# 同一包名多版本时只保留版本最高的那一条。
+# 之前是按 Packages 里的出现顺序取第一个（也就是文件名排序靠前的），
+# 结果旧版本把新版本顶掉：debs/ 里 1.58 明明存在，源上却一直显示 1.42。
+import re,subprocess
+def _dpkg_gt(a,b):
+    # 优先用 dpkg 判断，版本号规则（epoch/波浪号/+）与 apt 完全一致
+    try:
+        return subprocess.run(['dpkg','--compare-versions',a,'gt',b]).returncode==0
+    except (FileNotFoundError,OSError):
+        return None
+def _nat(v):
+    return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)',v)]
+def _newer(a,b):
+    r=_dpkg_gt(a,b)
+    if r is not None: return r
+    try: return _nat(a)>_nat(b)
+    except TypeError: return a>b
+def _prefer(new,old):
+    # 版本不同 -> 取高的；版本相同 -> 优先通用架构（arm64 二进制在 arm64e 设备上也能跑，
+    # 反过来不行），避免同版本时随机挑到 arm64e 导致老机型装不上
+    if _newer(new['ver'],old['ver']): return True
+    if _newer(old['ver'],new['ver']): return False
+    return old['arch'].endswith('e') and not new['arch'].endswith('e')
+_best={}
+for p in pkgs:
+    k=p['pkg']
+    if k not in _best or _prefer(p,_best[k]): _best[k]=p
+if len(pkgs)!=len(_best):
+    for p in pkgs:
+        if p is not _best.get(p['pkg']):
+            b=_best[p['pkg']]
+            print('提示：%s 有多条记录，保留 %s/%s（丢弃 %s/%s）'
+                  % (p['pkg'],b['ver'],b['arch'],p['ver'],p['arch']))
+pkgs=[p for p in pkgs if p is _best.get(p['pkg'])]
 
 # 计算每个分类收哪些包
 members={}   # 分类名 -> [包名]
