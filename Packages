@@ -193,23 +193,6 @@ Name: split-view-pro
 Author: sunshinesong
 TS: sp-sss
 
-Package: com.susu.collection
-Architecture: iphoneos-arm64
-Version: 1.0
-Maintainer: SuSu
-Installed-Size: 520
-Depends: firmware (>= 14.0), mobilesubstrate
-Filename: debs/com.susu.collection_1.0_iphoneos-arm64.deb
-Size: 56464
-MD5sum: eb725e5e4ff8724169efb9b990c98b40
-SHA1: cdd45c5180847e9b2c1efff24369dd8d465df3fe
-SHA256: 02fa72d251e5482adb00380719e415071f1119d42efac62dd8cbe4e90e35ab52
-SHA512: 61272122ea3a380d56f55e77a608c9bc49c2f1b5b2e1b8af2351e69951ba9cd08594bb8a7af93ab3449b4c76474075ecb780107b8d621255f52dee116b26ef26
-Section: 插件
-Description: 苏苏的日月开关，备份使用
-Name: SuCollection
-Author: SuSu
-
 Package: com.xhwy.cellcorner
 Architecture: iphoneos-arm64e
 Version: 1.2.10
