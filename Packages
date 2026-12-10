@@ -183,20 +183,3 @@ Section: 插件
 Description: 微信页面圆角
 Name: 页面圆角
 Author: 剑来
-
-Package: com.yuyi.screenshot
-Architecture: iphoneos-arm64
-Version: 0.1
-Maintainer: yuyi
-Installed-Size: 208
-Depends: mobilesubstrate (>= 0.9.5000)
-Filename: debs/com.yuyi.screenshot_0.1_iphoneos-arm64.deb
-Size: 19136
-MD5sum: 14cad0dc2f55e6116b8561d2dcd32be1
-SHA1: c694828894cc89b2af4971cc8422f4c36101ef69
-SHA256: b9a2259b9b8cc0361830c24a002a97fde5d14d31da0d65379ab1ad75be3e2f4a
-SHA512: 21c2fa26eb0b0601db0b42e1bd6768d8ca5e26b317ee816f4609daea12c1be5a131164cdfe5aaec663bdf0f0faf6f82556e2f9163783b30e583b8fa2f087190e
-Section: 插件
-Description: 截图套壳，好像是在QQ聊天记录双指或三指长按设置
-Name: Screenshot
-Author: yuyi
