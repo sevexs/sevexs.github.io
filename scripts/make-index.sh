@@ -38,4 +38,11 @@ gen_hashes(){ local alg="$1"; shift; local f; for f in "$@"; do [ -f "$f" ] || c
   # Icon 必须写绝对地址：Sileo/Zebra 只认 Release 里的 Icon 行，不会自己去找 CydiaIcon.png
   echo "Icon: ${REPO_URL%/}/CydiaIcon.png";
   echo "MD5Sum:"; gen_hashes md5 Packages Packages.gz; echo "SHA256:"; gen_hashes sha256 Packages Packages.gz; } > Release
+
+# 同步生成插件下载页 debs.html：手机 Safari 打开即可点选下载 deb（配合签名工具注入）
+# 失败时不阻断索引构建，但要留下明确日志，避免页面静默停留在旧版本
+if [ -f scripts/make-debs-page.py ] && command -v python3 >/dev/null 2>&1; then
+  python3 scripts/make-debs-page.py || echo "(下载页生成失败，debs.html 保持旧版，请检查 scripts/make-debs-page.py)"
+fi
+
 echo "索引完成: $(grep -c '^Package:' Packages) 个包"
