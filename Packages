@@ -62,6 +62,210 @@ Description: 适用于红果短剧与红果漫剧，支持液态玻璃底栏、�
 Name: 红果净化
 Author: Junhong
 
+Package: com.0513.wx.biaoqingg
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: 0513
+Installed-Size: 140
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: debs/com.0513.wx.biaoqingg_1.0.0_iphoneos-arm64.deb
+Size: 45636
+MD5sum: 80f4ebecfa5de034e933cfefbbe760f7
+SHA1: 70683940b50825d59c9a84b3bedd7c040bc73e91
+SHA256: b44958cd8d74cff729a305ccac0b5b42654d947d0b85048302596ce96984225f
+SHA512: b823dd8cd1964fada613b0db5fc2a2233b4ab5ad9328a9edb16f2066f5790d3dd04bb335786e8ce14a40800779ef248a722526e8108b8cb1148897ea630f845d
+Section: WeChat
+Description: 微信增强 · 表情包工具（注入微信）
+Name: biaoqingg
+Author: 0513
+
+Package: com.0513.wx.emojibg
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: 0513
+Installed-Size: 128
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: debs/com.0513.wx.emojibg_1.0.0_iphoneos-arm64.deb
+Size: 36886
+MD5sum: 3df02181c497afecd29b42e97e90eb04
+SHA1: 40cd7411a202d123303f26a87ded08af3b89a6f8
+SHA256: 528801ec0a82ceb668f8ffb15439fc07bf3be51ca83fd7df12291cb3fbf8642e
+SHA512: f3dccd8dd71a5304dcf38f88d21ef66f8ab597f497f3c1bbb2073d59921ea83df09c8af28257e43b3941e2ccf4de3aedf4774f8df55909beb79e07760f9dc297
+Section: WeChat
+Description: 微信增强 · 表情背景（注入微信）
+Name: Emojibg
+Author: 0513
+
+Package: com.0513.wx.hang
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: 0513
+Installed-Size: 2000
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: debs/com.0513.wx.hang_1.0.0_iphoneos-arm64.deb
+Size: 679458
+MD5sum: 0c6cd2826ea157f797b461a91547deb9
+SHA1: 8c8bc5fe427eae64bc04d8255e14cb83884ff97b
+SHA256: 55169c169b51e9fa33edacc7b3d74bc1cc5ba7b51643c7fd59f4d9a49e4e2a39
+SHA512: a173b4d982d757efc61cbfecdd2a1af8e59ed10cd3d5b9928edc792da99ed01fa8abc039423d80db34b4513f1334001f02b524cdc99901acc87f7a4a54c49ade
+Section: WeChat
+Description: 微信增强 · hang（注入微信）
+Name: hang
+Author: 0513
+
+Package: com.0513.wx.hbwechathelper
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: 0513
+Installed-Size: 28712
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: debs/com.0513.wx.hbwechathelper_1.0.0_iphoneos-arm64.deb
+Size: 11787164
+MD5sum: b86c82251bd761008331dce579211cf8
+SHA1: 505eeeb991f6c956349c395d85e7f3ac873fb4a6
+SHA256: b3e7f2cef4ac737a3cf3d3a2fb03e46dfe431e75fd8963f2a45c90410fd93cb1
+SHA512: 38b78cbfe7656cbcd5d0531d3ae567dcf9a1140fd641412612602712ac13d9693f19736912c7a731b620ce336708e71d368d63b1327a897b8bba1d73858962fe
+Section: WeChat
+Description: 微信增强 · HB 助手（注入微信）
+Name: HBWechatHelper
+Author: 0513
+
+Package: com.0513.wx.mikotohelper
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: 0513
+Installed-Size: 77508
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: debs/com.0513.wx.mikotohelper_1.0.0_iphoneos-arm64.deb
+Size: 29334736
+MD5sum: 4c1831b8270659026554308a358975cc
+SHA1: 53a80a93200b65e153ce0996ce29fbe7ff1ec139
+SHA256: 1bec30dc89990db2c90a74f46e9f1b84af6e8c57211c822791d0d462b47408cc
+SHA512: 46da46056baa17e72bb35bb8e6422c4093616a31f16de643426e92f8626a93a760e20608d31ce99199ca6793ba313e21842cb183c35e5b509a10611bb5a137aa
+Section: WeChat
+Description: 微信增强 · MikotoHelper（注入微信）
+Name: MikotoHelper
+Author: 0513
+
+Package: com.0513.wx.miyou
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: 0513
+Installed-Size: 12512
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: debs/com.0513.wx.miyou_1.0.0_iphoneos-arm64.deb
+Size: 6777668
+MD5sum: 39af4ade944f67a0e117e0997da56c44
+SHA1: db467f8e9bd9aa020b6e0ba6a00baeefb315e515
+SHA256: 4e435a8bd323b24476ec1aacaa1afe2af46d110f3922456e22abbde06290eb60
+SHA512: f608217630e1109d057aba9e794f11e2e2fe9728c5a2a1318172f62a6631d9058a83e70d78d9195bc41bb25b428eee6db7059528eb38337c9d2515555c409b5d
+Section: WeChat
+Description: 微信增强 · MiYou（注入微信）
+Name: MiYou
+Author: 0513
+
+Package: com.0513.wx.pkcwechattools
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: 0513
+Installed-Size: 5048
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: debs/com.0513.wx.pkcwechattools_1.0.0_iphoneos-arm64.deb
+Size: 1921128
+MD5sum: 3f561fde7c328126040303625dafe2fe
+SHA1: d0694c3e2edabdb0f34859fad69bfe42ec36fa17
+SHA256: f45d329d91dc952481493b97aa663764894a4b22c9b090766a7c3f12656625c7
+SHA512: 584979296f22b8a5105038c055a3778bf53af819b7e9151e6f0d0e2f1999caf3df8d7dd228bc0aff562b803c74910c061ee80b1e62cbe67b453ca4018bcaa9de
+Section: WeChat
+Description: 微信增强 · PKC 工具箱（注入微信）
+Name: PKCWeChatTools
+Author: 0513
+
+Package: com.0513.wx.themebox
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: 0513
+Installed-Size: 23696
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: debs/com.0513.wx.themebox_1.0.0_iphoneos-arm64.deb
+Size: 13223272
+MD5sum: d25393ad0a6c8eeb417994e41583ee89
+SHA1: a1af5dc1056474494be28fe290f36f1368749785
+SHA256: 5752cc8fb6456e73c3590c0631126c46de7e243e6e624ac62ad14b9103d7a88a
+SHA512: b9019ae2d8304531dd3c07fae1df9fee7de4aeb175a2ee4c5bf980337f92eb41b256a1ab47635641981fdda5b7062d3e1d9e740d059e7e3dfc258572fa996b05
+Section: WeChat
+Description: 微信增强 · 主题盒子（注入微信）
+Name: ThemeBox
+Author: 0513
+
+Package: com.0513.wx.wclowhurdles
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: 0513
+Installed-Size: 252
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: debs/com.0513.wx.wclowhurdles_1.0.0_iphoneos-arm64.deb
+Size: 81288
+MD5sum: 7418c0d76acfc96a9064488f5889c1c0
+SHA1: 16c895698349fd1e17a8aa0fb112790fdb7acc70
+SHA256: f75497f5853f34c9b94bd8910e0ab9e17648d815bfb30a20ef3b83b3733778b4
+SHA512: 4d544ce49100441c67b0ffc9bd66e007d46e2e35a537cb4b5ee904a0630b3e18ddb4596cc6d999991f6d605bed81afc24440d8f91b0272c9b0eb0ab95247d2fb
+Section: WeChat
+Description: 微信增强 · wclowhurdles（注入微信）
+Name: wclowhurdles
+Author: 0513
+
+Package: com.0513.wx.wcplugins
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: 0513
+Installed-Size: 268
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: debs/com.0513.wx.wcplugins_1.0.0_iphoneos-arm64.deb
+Size: 89958
+MD5sum: 836819a4294c6d69d29591adf46cab7d
+SHA1: 4c548105b58feef5f5bb388b1ef93f0feead2432
+SHA256: f090182d2b5f4a83e81820628ae84266b1ffe41233bdadc797775c5cc0f38b44
+SHA512: 5627059e4b0cb071e9e9e9b2a62ac4a073d744e022478a3f5335ff525c16a78d5386b8d99adde155e21277e66d141b1347772da6f06c7da20f284f563a3d77e5
+Section: WeChat
+Description: 微信增强 · wcplugins（注入微信）
+Name: wcplugins
+Author: 0513
+
+Package: com.0513.wx.wcpulse
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: 0513
+Installed-Size: 6476
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: debs/com.0513.wx.wcpulse_1.0.0_iphoneos-arm64.deb
+Size: 3308046
+MD5sum: 197b364f811405c96784064882f2b4ee
+SHA1: 6cd575f7fd986fcf9da1489b8efbbf98c0ac73ed
+SHA256: 0631035802c661e9ce6dedbcf132e0289b8387cd428884ff7cb232069794c0e9
+SHA512: aeb731d4cbefa50d9e175cb77ac4740947eaa33c88c81efa2fc4f1485650ae1a837181741df4391c0dcb8cbec78c37e767642100fb2b64dec9c1d1f911efca0d
+Section: WeChat
+Description: 微信增强 · WCPulse（注入微信）
+Name: WCPulse
+Author: 0513
+
+Package: com.0513.wx.xhwycellcorner
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: 0513
+Installed-Size: 600
+Depends: firmware (>= 15.0), mobilesubstrate
+Filename: debs/com.0513.wx.xhwycellcorner_1.0.0_iphoneos-arm64.deb
+Size: 234964
+MD5sum: 352b058b9e207e40ca3de87f031068fe
+SHA1: 379747d2ad558307f5746f5eb76411de79645a43
+SHA256: bde9df4bf77d280758eb0e9af4a2df12f48ff8844c20352c80c93b81a562e1a8
+SHA512: 70b7118950dcc79721d49561f52ac6fdf99a885672c89a35b90332b5ddc326d1b4463cdf3af33718cb723ca0ee35125ea1d4120ea543f03244fc071bb2844935
+Section: WeChat
+Description: 微信增强 · 页面圆角（注入微信）
+Name: XHWYCellCorner
+Author: 0513
+
 Package: com.0513.qqsvipqd
 Architecture: iphoneos-arm64
 Version: 1.0.0

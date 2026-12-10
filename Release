@@ -9,8 +9,8 @@ Description: 0513源
 Support: https://sevexs.github.io/
 Icon: https://sevexs.github.io/CydiaIcon.png?v=3249ae4d
 MD5Sum:
- 671b9a4d84bcd98d9d0a6278e1bce0ac  8965 Packages
- e318095809da24975513d1dbd36e5d2f  4520 Packages.gz
+ 5ede87b5d2f004630cb2fe9056803653  16612 Packages
+ cb754b8e2446534533f611a632f9b537  7207 Packages.gz
 SHA256:
- 0d2ba0e65c493461884d8a2607dd2153b58ab4d2007ff54ef06f8f03dcf80c94  8965 Packages
- d9335c3b4320779745658e1a7b0d4b7f33587d83e26f7a04d2d2e32134beb1be  4520 Packages.gz
+ a54797e513b62c40cb78314d07e5da31a1518640205f43ac5d49eb46c8ab6b81  16612 Packages
+ 71446bc9dc1abc724406d58a627e7bb4718bf8e34de4df2c56eac21ed7cd41c7  7207 Packages.gz
