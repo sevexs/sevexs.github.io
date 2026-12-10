@@ -77,6 +77,32 @@ Description: QQ超级会员每日自动签到
 Name: QQ会员自动签到
 Author: 0513
 
+Package: local.qqallinone.control
+Architecture: iphoneos-arm64
+Version: 9.3.78-1.82
+Maintainer: Hao
+Filename: debs/QQ彩虹糖_9.3.78-1.82_iphoneos-arm64.deb
+Size: 1807430
+MD5sum: 389fe8a7827a0d73ab7b7dc38aeadeb2
+SHA1: e63f8df0d2aa860fd5d372c7ff765c1403635ba8
+SHA256: cfbaef0c3154ba1381f82937a4621757cd856a9c9e6233510bb7dedb5803e908
+SHA512: 3b4a516eaff84fa2584e41c39bdf86f9acb8e6ecca9de5078cae986c5fd67db388d9115c602b0d2265be1f357cf9a84d7502c0d0a30d590a8b19b38df2a57c72
+Section: 插件
+Description: QQ 增强：防撤回、语音保存、点歌、文字转语音、会员签到、机型模拟、空间去广告
+ 面向 QQ 9.3.78 的增强插件。防撤回覆盖群主与管理员撤回他人消息；群聊语音可保存；
+ 表情包模板从软件源一键导入，选中即用本人头像合成动图；支持点歌、文字转语音、
+ 会员每日自动签到；59 款 iPhone / iPad / iPod 机型模拟；在线音源可按官方分类筛选；
+ QQ 空间去广告；素材与语音包独立存放，QQ 升级不丢。
+ .
+ 防撤回改用二进制函数指针拦截：在撤回回调入口替换函数指针，消息不进撤回流程，
+ QQ 也不会清理图片缓存；未命中或异常时自动回退原来的属性层方案，不影响原有保留能力。
+ 拦截后按 seq 补回「已撤回 · 本地保留」标记，重启 QQ 后仍然保留。
+ .
+ 1.82：表情包头像收口——1622589949 只留在「发模版弹出的指令清单预览图」，默认用、设置里可关；单发、双人模板的「你」、面板「我」一律用当前登录账号，读不到账号会提示重开 QQ，不再拿固定号顶。
+Name: QQ彩虹糖
+Author: Hao
+Icon: file:///var/jb/Library/Application%20Support/QQRainbowCandy/icon.png
+
 Package: com.be-huge.floating-view
 Architecture: iphoneos-arm64e
 Version: 1.5.8-5
