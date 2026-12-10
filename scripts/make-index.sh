@@ -32,11 +32,14 @@ gen_hashes(){ local alg="$1"; shift; local f; for f in "$@"; do [ -f "$f" ] || c
   local size; size=$(wc -c < "$f" | tr -d ' '); local h;
   case "$alg" in md5) h=$(md5sum "$f"|awk '{print $1}');; sha256) h=$(sha256sum "$f"|awk '{print $1}');; esac
   printf ' %s  %s %s\n' "$h" "$size" "$f"; done; }
+# 图标 URL 带内容指纹：图标文件一变，URL 就变，客户端才会重新拉取
+# （不带版本号时 Sileo/Zebra 会一直用缓存里的旧图，换图标后看不到变化）
+ICON_VER="$(md5sum CydiaIcon.png 2>/dev/null | cut -c1-8)"; [ -n "$ICON_VER" ] || ICON_VER=1
 { echo "Origin: 0513源"; echo "Label: 0513源"; echo "Suite: stable"; echo "Version: 1.0";
   echo "Codename: ios"; echo "Architectures: iphoneos-arm64 iphoneos-arm64e"; echo "Components: main";
   echo "Description: 0513源"; echo "Support: $REPO_URL";
   # Icon 必须写绝对地址：Sileo/Zebra 只认 Release 里的 Icon 行，不会自己去找 CydiaIcon.png
-  echo "Icon: ${REPO_URL%/}/CydiaIcon.png";
+  echo "Icon: ${REPO_URL%/}/CydiaIcon.png?v=$ICON_VER";
   echo "MD5Sum:"; gen_hashes md5 Packages Packages.gz; echo "SHA256:"; gen_hashes sha256 Packages Packages.gz; } > Release
 
 # 同步生成插件下载页 debs.html：手机 Safari 打开即可点选下载 deb（配合签名工具注入）
