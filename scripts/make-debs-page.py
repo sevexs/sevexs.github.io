@@ -21,6 +21,7 @@
 用法：python3 scripts/make-debs-page.py
 可选环境变量：REPO_URL（默认 https://sevexs.github.io/）
 """
+import datetime
 import html
 import json
 import os
@@ -31,6 +32,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKG_PATH = os.path.join(ROOT, "Packages")
 OUT_PATH = os.path.join(ROOT, "debs.html")
 CAT_PATH = os.path.join(ROOT, "scripts", "categories.json")
+
+STAMP = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%m-%d %H:%M")
 
 REPO_URL = os.environ.get("REPO_URL", "https://sevexs.github.io/")
 if not REPO_URL.endswith("/"):
@@ -313,7 +316,7 @@ footer a{{color:#58a6ff;text-decoration:none}}
 <body>
 <header>
   <h1>0513源 · 插件下载</h1>
-  <div class="sub">{total} 个插件 · {groups} 个分类 · 点任意一项直接下载 deb</div>
+  <div class="sub">{total} 个插件 · {groups} 个分类 · 更新于 {stamp}</div>
 </header>
 <div class="tip">点分类标题展开插件；点<b>全部</b>一次展开所有分类。<br>下载后：<b>文件 App → 长按 deb → 分享 → 用签名工具打开</b>，即可注入。<br>越狱设备可直接在 Sileo / Zebra 添加源 <b>{repo}</b></div>
 <input id="q" type="search" placeholder="搜索插件名 / 包标识">
@@ -397,6 +400,7 @@ footer a{{color:#58a6ff;text-decoration:none}}
 """.format(
         total=total,
         groups=len(sections),
+        stamp=STAMP,
         repo=html.escape(REPO_URL),
         chips="\n".join(chips),
         sections="\n".join(sections),
