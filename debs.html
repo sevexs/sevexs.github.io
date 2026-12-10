@@ -1,17 +1,28 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
 <title>0513源 · 插件下载</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#0d1117;color:#e6edf3;margin:0;padding:0 14px 40px}
-header{padding:26px 2px 14px;text-align:center}
+header{padding:24px 2px 12px;text-align:center}
 h1{font-size:22px;margin:0 0 6px}
-.sub{color:#8b949e;font-size:13px;margin-bottom:14px}
-.tip{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 12px;font-size:12px;color:#8b949e;line-height:1.6;margin-bottom:14px}
+.sub{color:#8b949e;font-size:13px}
+.tip{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 12px;font-size:12px;color:#8b949e;line-height:1.6;margin:12px 0}
 .tip b{color:#58a6ff;font-weight:600}
-input#q{width:100%;padding:11px 14px;border-radius:10px;border:1px solid #30363d;background:#161b22;color:#e6edf3;font-size:15px;outline:none;margin-bottom:16px}
+input#q{width:100%;padding:11px 14px;border-radius:10px;border:1px solid #30363d;background:#161b22;color:#e6edf3;font-size:15px;outline:none}
 input#q:focus{border-color:#1f6feb}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 13px;border-radius:999px;border:1px solid #30363d;background:#161b22;color:#adbac7;font-size:13px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.chip b{font-weight:600;opacity:.65;margin-left:1px}
+.chip.on{background:#1f6feb;border-color:#1f6feb;color:#fff}
+.chip.on b{opacity:.85}
+.group{margin:14px 0 20px}
+.gh{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px}
+.gh h2{font-size:15px;margin:0;font-weight:600}
+.gh span{font-size:11.5px;color:#6e7681}
 .card{display:flex;align-items:center;gap:12px;background:#161b22;border:1px solid #21262d;border-radius:12px;padding:12px;margin-bottom:10px;text-decoration:none;color:inherit;transition:.15s}
 .card:active{background:#1c2128;border-color:#1f6feb}
 .ico{width:44px;height:44px;flex:0 0 44px;border-radius:10px;background:linear-gradient(135deg,#1f6feb,#388bfd);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;color:#fff}
@@ -22,147 +33,201 @@ input#q:focus{border-color:#1f6feb}
 .desc{font-size:12.5px;color:#8b949e;margin:3px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta{font-size:11px;color:#6e7681}
 .dl{flex:0 0 auto;background:#1f6feb;color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px}
+.empty{text-align:center;color:#6e7681;font-size:13px;padding:40px 0;display:none}
 footer{text-align:center;color:#6e7681;font-size:11.5px;margin-top:22px;line-height:1.8}
 footer a{color:#58a6ff;text-decoration:none}
 </style></head>
 <body>
 <header>
   <h1>0513源 · 插件下载</h1>
-  <div class="sub">共 13 个插件 · 点任意一项直接下载 deb</div>
+  <div class="sub">13 个插件 · 5 个分类 · 点任意一项直接下载 deb</div>
 </header>
 <div class="tip">下载后：<b>文件 App → 长按 deb → 分享 → 用签名工具打开</b>，即可注入。<br>越狱设备可直接在 Sileo / Zebra 添加源 <b>https://sevexs.github.io/</b></div>
 <input id="q" type="search" placeholder="搜索插件名 / 包标识">
+<nav class="chips" id="chips">
+    <button class="chip on" data-g="*">全部 <b>13</b></button>
+    <button class="chip" data-g="QQ 增强">QQ 增强 <b>4</b></button>
+    <button class="chip" data-g="分屏多任务">分屏多任务 <b>3</b></button>
+    <button class="chip" data-g="去广告净化">去广告净化 <b>4</b></button>
+    <button class="chip" data-g="界面美化">界面美化 <b>1</b></button>
+    <button class="chip" data-g="其他工具">其他工具 <b>1</b></button>
+</nav>
 <div id="list">
-  <a class="card" href="https://sevexs.github.io/debs/com.be-huge.floating-view_1.5.8-5_iphoneos-arm64e.deb" download>
-    <div class="ico">f</div>
-    <div class="body">
-      <div class="row1"><span class="nm">floatingView</span><span class="ver">v1.5.8-5</span></div>
-      <div class="desc">分屏，不必太复杂，一切从简即可。</div>
-      <div class="meta">插件 · arm64e · 1.7 MB · be-huge</div>
-    </div>
-    <div class="dl">下载</div>
-  </a>
-  <a class="card" href="https://sevexs.github.io/debs/com.ming.qqgroupscan_1.0.0-1_debug_iphoneos-arm64.deb" download>
-    <div class="ico">Q</div>
-    <div class="body">
-      <div class="row1"><span class="nm">QQGroupScan</span><span class="ver">v1.0.0-1+debug</span></div>
-      <div class="desc">QQ 多群签到增量模块：扫描群组列表（只读扫描，多选添加）</div>
-      <div class="meta">插件 · arm64 · 36 KB · ming</div>
-    </div>
-    <div class="dl">下载</div>
-  </a>
-  <a class="card" href="https://sevexs.github.io/debs/QQ%E4%BC%9A%E5%91%98%E8%87%AA%E5%8A%A8%E7%AD%BE%E5%88%B0_1.0.0_iphoneos-arm64.deb" download>
-    <div class="ico">Q</div>
-    <div class="body">
-      <div class="row1"><span class="nm">QQ会员自动签到</span><span class="ver">v1.0.0</span></div>
-      <div class="desc">QQ超级会员每日自动签到</div>
-      <div class="meta">插件 · arm64 · 9 KB · 0513</div>
-    </div>
-    <div class="dl">下载</div>
-  </a>
-  <a class="card" href="https://sevexs.github.io/debs/QQ%E5%BD%A9%E8%99%B9%E7%B3%96_9.3.78-1.82_iphoneos-arm64.deb" download>
-    <div class="ico">Q</div>
-    <div class="body">
-      <div class="row1"><span class="nm">QQ彩虹糖</span><span class="ver">v9.3.78-1.82</span></div>
-      <div class="desc">QQ 增强：防撤回、语音保存、点歌、文字转语音、会员签到、机型模拟、空间去广告 面向 QQ 9.3.78 的增强插件。防撤回覆盖群主与管理员撤回他人消息；群聊语音可保存； 表情包模板从软件源一键导入，选中即用本人头像合成动图；支持点歌、文字转语音、 会员每日自动签到；59 款 iPhone / iPad / iPod 机型模拟；在线音源可按官方分类筛选； QQ 空间去广告；素材与语音包独立存放，QQ 升级不丢。 . 防撤回改用二进制函数指针拦截：在撤回回调入口替换函数指针，消息不进撤回流程， QQ 也不会清理图片缓存；未命中或异常时自动回退原来的属性层方案，不影响原有保留能力。 拦截后按 seq 补回「已撤回 · 本地保留」标记，重启 QQ 后仍然保留。 . 1.82：表情包头像收口——1622589949 只留在「发模版弹出的指令清单预览图」，默认用、设置里可关；单发、双人模板的「你」、面板「我」一律用当前登录账号，读不到账号会提示重开 QQ，不再拿固定号顶。</div>
-      <div class="meta">插件 · arm64 · 1.7 MB · Hao</div>
-    </div>
-    <div class="dl">下载</div>
-  </a>
-  <a class="card" href="https://sevexs.github.io/debs/com.hang.qqzaixian_1.0_iphoneos-arm64.deb" download>
-    <div class="ico">Q</div>
-    <div class="body">
-      <div class="row1"><span class="nm">QQ设备模拟</span><span class="ver">v1.0</span></div>
-      <div class="desc">双指捏合</div>
-      <div class="meta">插件 · arm64 · 28 KB · 航</div>
-    </div>
-    <div class="dl">下载</div>
-  </a>
-  <a class="card" href="https://sevexs.github.io/debs/com.sunshinesong.split-view-pro_1.3.7_iphoneos-arm64.deb" download>
-    <div class="ico">s</div>
-    <div class="body">
-      <div class="row1"><span class="nm">split-view-pro</span><span class="ver">v1.3.7</span></div>
-      <div class="desc">分屏，不必太复杂，一切从简即可。</div>
-      <div class="meta">插件 · arm64 · 1.5 MB · sunshinesong</div>
-    </div>
-    <div class="dl">下载</div>
-  </a>
-  <a class="card" href="https://sevexs.github.io/debs/com.nx.stheno_0.1.12-3_backgroundreuse1_memoryopt1_iphoneos-arm64.deb" download>
-    <div class="ico">S</div>
-    <div class="body">
-      <div class="row1"><span class="nm">Stheno</span><span class="ver">v0.1.12-3~backgroundreuse1+memoryopt1</span></div>
-      <div class="desc">stheno分屏插件，适配16.0-17.3.1。</div>
-      <div class="meta">插件 · arm64 · 529 KB · Crassna</div>
-    </div>
-    <div class="dl">下载</div>
-  </a>
-  <a class="card" href="https://sevexs.github.io/debs/com.susu.collection_1.0_iphoneos-arm64.deb" download>
-    <div class="ico">S</div>
-    <div class="body">
-      <div class="row1"><span class="nm">SuCollection</span><span class="ver">v1.0</span></div>
-      <div class="desc">苏苏的日月开关，备份使用</div>
-      <div class="meta">插件 · arm64 · 55 KB · SuSu</div>
-    </div>
-    <div class="dl">下载</div>
-  </a>
-  <a class="card" href="https://sevexs.github.io/debs/com.0513.lxt_1.0.0_iphoneos-arm64.deb" download>
-    <div class="ico">乐</div>
-    <div class="body">
-      <div class="row1"><span class="nm">乐校通去广</span><span class="ver">v1.0.0</span></div>
-      <div class="desc">乐校通去广告</div>
-      <div class="meta">广告 · arm64 · 5 KB · 0513</div>
-    </div>
-    <div class="dl">下载</div>
-  </a>
-  <a class="card" href="https://sevexs.github.io/debs/local.amap.twotabs_1.2_iphoneos-arm64e.deb" download>
-    <div class="ico">人</div>
-    <div class="body">
-      <div class="row1"><span class="nm">人民的高德</span><span class="ver">v1.2</span></div>
-      <div class="desc">人民的高德，不忘初心砥砺前行</div>
-      <div class="meta">广告 · arm64e · 155 KB · 祁厅长</div>
-    </div>
-    <div class="dl">下载</div>
-  </a>
-  <a class="card" href="https://sevexs.github.io/debs/com.0513.hsh_1.0.0_iphoneos-arm64.deb" download>
-    <div class="ico">惠</div>
-    <div class="body">
-      <div class="row1"><span class="nm">惠生活跳转</span><span class="ver">v1.0.0</span></div>
-      <div class="desc">配合iLife798://scan实现</div>
-      <div class="meta">广告 · arm64 · 7 KB · 0513</div>
-    </div>
-    <div class="dl">下载</div>
-  </a>
-  <a class="card" href="https://sevexs.github.io/debs/%E7%BA%A2%E6%9E%9C%E5%87%80%E5%8C%96_2.2.9_arm64.deb" download>
-    <div class="ico">红</div>
-    <div class="body">
-      <div class="row1"><span class="nm">红果净化</span><span class="ver">v2.2.9</span></div>
-      <div class="desc">适用于红果短剧与红果漫剧，支持液态玻璃底栏、界面净化、广告控制、播放增强与视频保存。</div>
-      <div class="meta">广告 · arm64 · 7.7 MB · Junhong</div>
-    </div>
-    <div class="dl">下载</div>
-  </a>
-  <a class="card" href="https://sevexs.github.io/debs/com.xhwy.cellcorner_1.2.10_iphoneos-arm64e.deb" download>
-    <div class="ico">页</div>
-    <div class="body">
-      <div class="row1"><span class="nm">页面圆角</span><span class="ver">v1.2.10</span></div>
-      <div class="desc">微信页面圆角</div>
-      <div class="meta">插件 · arm64e · 146 KB · 剑来</div>
-    </div>
-    <div class="dl">下载</div>
-  </a>
+  <section class="group" data-g="QQ 增强">
+    <div class="gh"><h2>QQ 增强</h2><span>QQ 功能扩展、自动化与防撤回</span></div>
+      <a class="card" href="https://sevexs.github.io/debs/com.ming.qqgroupscan_1.0.0-1_debug_iphoneos-arm64.deb" download>
+        <div class="ico">Q</div>
+        <div class="body">
+          <div class="row1"><span class="nm">QQGroupScan</span><span class="ver">v1.0.0-1+debug</span></div>
+          <div class="desc">QQ 多群签到增量模块：扫描群组列表（只读扫描，多选添加）</div>
+          <div class="meta">arm64 · 36 KB · ming</div>
+        </div>
+        <div class="dl">下载</div>
+      </a>
+      <a class="card" href="https://sevexs.github.io/debs/QQ%E4%BC%9A%E5%91%98%E8%87%AA%E5%8A%A8%E7%AD%BE%E5%88%B0_1.0.0_iphoneos-arm64.deb" download>
+        <div class="ico">Q</div>
+        <div class="body">
+          <div class="row1"><span class="nm">QQ会员自动签到</span><span class="ver">v1.0.0</span></div>
+          <div class="desc">QQ超级会员每日自动签到</div>
+          <div class="meta">arm64 · 9 KB · 0513</div>
+        </div>
+        <div class="dl">下载</div>
+      </a>
+      <a class="card" href="https://sevexs.github.io/debs/QQ%E5%BD%A9%E8%99%B9%E7%B3%96_9.3.78-1.82_iphoneos-arm64.deb" download>
+        <div class="ico">Q</div>
+        <div class="body">
+          <div class="row1"><span class="nm">QQ彩虹糖</span><span class="ver">v9.3.78-1.82</span></div>
+          <div class="desc">QQ 增强：防撤回、语音保存、点歌、文字转语音、会员签到、机型模拟、空间去广告 面向 QQ 9.3.78 的增强插件。防撤回覆盖群主与管理员撤回他人消息；群聊语音可保存； 表情包模板从软件源一键导入，选中即用本人头像合成动图；支持点歌、文字转语音、 会员每日自动签到；59 款 iPhone / iPad / iPod 机型模拟；在线音源可按官方分类筛选； QQ 空间去广告；素材与语音包独立存放，QQ 升级不丢。 . 防撤回改用二进制函数指针拦截：在撤回回调入口替换函数指针，消息不进撤回流程， QQ 也不会清理图片缓存；未命中或异常时自动回退原来的属性层方案，不影响原有保留能力。 拦截后按 seq 补回「已撤回 · 本地保留」标记，重启 QQ 后仍然保留。 . 1.82：表情包头像收口——1622589949 只留在「发模版弹出的指令清单预览图」，默认用、设置里可关；单发、双人模板的「你」、面板「我」一律用当前登录账号，读不到账号会提示重开 QQ，不再拿固定号顶。</div>
+          <div class="meta">arm64 · 1.7 MB · Hao</div>
+        </div>
+        <div class="dl">下载</div>
+      </a>
+      <a class="card" href="https://sevexs.github.io/debs/com.hang.qqzaixian_1.0_iphoneos-arm64.deb" download>
+        <div class="ico">Q</div>
+        <div class="body">
+          <div class="row1"><span class="nm">QQ设备模拟</span><span class="ver">v1.0</span></div>
+          <div class="desc">双指捏合</div>
+          <div class="meta">arm64 · 28 KB · 航</div>
+        </div>
+        <div class="dl">下载</div>
+      </a>
+  </section>
+  <section class="group" data-g="分屏多任务">
+    <div class="gh"><h2>分屏多任务</h2><span>分屏、悬浮窗与后台保活</span></div>
+      <a class="card" href="https://sevexs.github.io/debs/com.be-huge.floating-view_1.5.8-5_iphoneos-arm64e.deb" download>
+        <div class="ico">f</div>
+        <div class="body">
+          <div class="row1"><span class="nm">floatingView</span><span class="ver">v1.5.8-5</span></div>
+          <div class="desc">分屏，不必太复杂，一切从简即可。</div>
+          <div class="meta">arm64e · 1.7 MB · be-huge</div>
+        </div>
+        <div class="dl">下载</div>
+      </a>
+      <a class="card" href="https://sevexs.github.io/debs/com.sunshinesong.split-view-pro_1.3.7_iphoneos-arm64.deb" download>
+        <div class="ico">s</div>
+        <div class="body">
+          <div class="row1"><span class="nm">split-view-pro</span><span class="ver">v1.3.7</span></div>
+          <div class="desc">分屏，不必太复杂，一切从简即可。</div>
+          <div class="meta">arm64 · 1.5 MB · sunshinesong</div>
+        </div>
+        <div class="dl">下载</div>
+      </a>
+      <a class="card" href="https://sevexs.github.io/debs/com.nx.stheno_0.1.12-3_backgroundreuse1_memoryopt1_iphoneos-arm64.deb" download>
+        <div class="ico">S</div>
+        <div class="body">
+          <div class="row1"><span class="nm">Stheno</span><span class="ver">v0.1.12-3~backgroundreuse1+memoryopt1</span></div>
+          <div class="desc">stheno分屏插件，适配16.0-17.3.1。</div>
+          <div class="meta">arm64 · 529 KB · Crassna</div>
+        </div>
+        <div class="dl">下载</div>
+      </a>
+  </section>
+  <section class="group" data-g="去广告净化">
+    <div class="gh"><h2>去广告净化</h2><span>去除广告、精简界面推送</span></div>
+      <a class="card" href="https://sevexs.github.io/debs/com.0513.lxt_1.0.0_iphoneos-arm64.deb" download>
+        <div class="ico">乐</div>
+        <div class="body">
+          <div class="row1"><span class="nm">乐校通去广</span><span class="ver">v1.0.0</span></div>
+          <div class="desc">乐校通去广告</div>
+          <div class="meta">arm64 · 5 KB · 0513</div>
+        </div>
+        <div class="dl">下载</div>
+      </a>
+      <a class="card" href="https://sevexs.github.io/debs/local.amap.twotabs_1.2_iphoneos-arm64e.deb" download>
+        <div class="ico">人</div>
+        <div class="body">
+          <div class="row1"><span class="nm">人民的高德</span><span class="ver">v1.2</span></div>
+          <div class="desc">人民的高德，不忘初心砥砺前行</div>
+          <div class="meta">arm64e · 155 KB · 祁厅长</div>
+        </div>
+        <div class="dl">下载</div>
+      </a>
+      <a class="card" href="https://sevexs.github.io/debs/com.0513.hsh_1.0.0_iphoneos-arm64.deb" download>
+        <div class="ico">惠</div>
+        <div class="body">
+          <div class="row1"><span class="nm">惠生活跳转</span><span class="ver">v1.0.0</span></div>
+          <div class="desc">配合iLife798://scan实现</div>
+          <div class="meta">arm64 · 7 KB · 0513</div>
+        </div>
+        <div class="dl">下载</div>
+      </a>
+      <a class="card" href="https://sevexs.github.io/debs/%E7%BA%A2%E6%9E%9C%E5%87%80%E5%8C%96_2.2.9_arm64.deb" download>
+        <div class="ico">红</div>
+        <div class="body">
+          <div class="row1"><span class="nm">红果净化</span><span class="ver">v2.2.9</span></div>
+          <div class="desc">适用于红果短剧与红果漫剧，支持液态玻璃底栏、界面净化、广告控制、播放增强与视频保存。</div>
+          <div class="meta">arm64 · 7.7 MB · Junhong</div>
+        </div>
+        <div class="dl">下载</div>
+      </a>
+  </section>
+  <section class="group" data-g="界面美化">
+    <div class="gh"><h2>界面美化</h2><span>圆角、主题与视觉调整</span></div>
+      <a class="card" href="https://sevexs.github.io/debs/com.xhwy.cellcorner_1.2.10_iphoneos-arm64e.deb" download>
+        <div class="ico">页</div>
+        <div class="body">
+          <div class="row1"><span class="nm">页面圆角</span><span class="ver">v1.2.10</span></div>
+          <div class="desc">微信页面圆角</div>
+          <div class="meta">arm64e · 146 KB · 剑来</div>
+        </div>
+        <div class="dl">下载</div>
+      </a>
+  </section>
+  <section class="group" data-g="其他工具">
+    <div class="gh"><h2>其他工具</h2><span></span></div>
+      <a class="card" href="https://sevexs.github.io/debs/com.susu.collection_1.0_iphoneos-arm64.deb" download>
+        <div class="ico">S</div>
+        <div class="body">
+          <div class="row1"><span class="nm">SuCollection</span><span class="ver">v1.0</span></div>
+          <div class="desc">苏苏的日月开关，备份使用</div>
+          <div class="meta">arm64 · 55 KB · SuSu</div>
+        </div>
+        <div class="dl">下载</div>
+      </a>
+  </section>
+  <div class="empty" id="empty">没有匹配的插件</div>
 </div>
 <footer>
   <a href="https://sevexs.github.io/">← 返回源主页</a><br>
   0513 &amp; 🏠 · 仅供个人学习使用
 </footer>
 <script>
-var q=document.getElementById('q'),list=document.getElementById('list');
-if(q){q.addEventListener('input',function(){
-  var v=q.value.trim().toLowerCase(),kids=list.children;
-  for(var i=0;i<kids.length;i++){
-    var t=kids[i].textContent.toLowerCase();
-    kids[i].style.display=(!v||t.indexOf(v)>-1)?'':'none';
+(function(){
+  var chips=document.getElementById('chips'),
+      groups=[].slice.call(document.querySelectorAll('.group')),
+      q=document.getElementById('q'),
+      empty=document.getElementById('empty'),
+      cur='*';
+
+  function apply(){
+    var v=(q.value||'').trim().toLowerCase(), shown=0;
+    groups.forEach(function(g){
+      var inCat=(cur==='*'||g.getAttribute('data-g')===cur),
+          cards=[].slice.call(g.querySelectorAll('.card')),
+          vis=0;
+      cards.forEach(function(c){
+        var ok=!v||c.textContent.toLowerCase().indexOf(v)>-1;
+        c.style.display=ok?'':'none';
+        if(ok) vis++;
+      });
+      var show=inCat&&vis>0;
+      g.style.display=show?'':'none';
+      if(show) shown++;
+    });
+    empty.style.display=shown?'none':'block';
   }
-});}
+
+  chips.addEventListener('click',function(e){
+    var b=e.target;
+    while(b&&b!==chips&&!b.classList.contains('chip')) b=b.parentNode;
+    if(!b||b===chips) return;
+    [].slice.call(chips.querySelectorAll('.chip')).forEach(function(c){c.classList.remove('on');});
+    b.classList.add('on');
+    cur=b.getAttribute('data-g');
+    apply();
+  });
+
+  q.addEventListener('input',apply);
+})();
 </script>
 </body></html>
