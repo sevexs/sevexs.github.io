@@ -253,17 +253,11 @@ def main():
             )
         )
         sections.append(
-            '  <section class="group collapsed" data-g="{n}">\n'
-            '    <div class="gh" role="button" tabindex="0">\n'
-            '      <h2>{n}</h2><span class="cnt">{c}</span>'
-            '<span class="dsc">{d}</span><span class="arw">›</span>\n'
-            "    </div>\n"
-            '    <div class="cards">\n'
+            '  <section class="group" data-g="{n}">\n'
+            '    <div class="gh"><h2>{n}</h2><span>{d}</span></div>\n'
             "{cards}\n"
-            "    </div>\n"
             "  </section>".format(
                 n=html.escape(name),
-                c=len(items),
                 d=html.escape(desc),
                 cards="\n".join(card_html(p) for p in items),
             )
@@ -276,7 +270,7 @@ def main():
 <title>0513源 · 插件下载</title>
 <style>
 *{{box-sizing:border-box;-webkit-tap-highlight-color:transparent}}
-body{{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#0d1117;color:#e6edf3;margin:0;padding:0 14px 28px;display:flex;flex-direction:column;min-height:100vh}}
+body{{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#0d1117;color:#e6edf3;margin:0;padding:0 14px 40px}}
 header{{padding:24px 2px 12px;text-align:center}}
 h1{{font-size:22px;margin:0 0 6px}}
 .sub{{color:#8b949e;font-size:13px}}
@@ -284,21 +278,16 @@ h1{{font-size:22px;margin:0 0 6px}}
 .tip b{{color:#58a6ff;font-weight:600}}
 input#q{{width:100%;padding:11px 14px;border-radius:10px;border:1px solid #30363d;background:#161b22;color:#e6edf3;font-size:15px;outline:none}}
 input#q:focus{{border-color:#1f6feb}}
-.chips{{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 6px}}
+.chips{{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;-webkit-overflow-scrolling:touch}}
+.chips::-webkit-scrollbar{{display:none}}
 .chip{{flex:0 0 auto;padding:7px 13px;border-radius:999px;border:1px solid #30363d;background:#161b22;color:#adbac7;font-size:13px;font-family:inherit;cursor:pointer;white-space:nowrap}}
 .chip b{{font-weight:600;opacity:.65;margin-left:1px}}
 .chip.on{{background:#1f6feb;border-color:#1f6feb;color:#fff}}
 .chip.on b{{opacity:.85}}
-.group{{margin:0 0 8px}}
-.gh{{display:flex;align-items:center;gap:8px;padding:11px 12px;background:#161b22;border:1px solid #21262d;border-radius:12px;cursor:pointer;transition:.15s;-webkit-user-select:none;user-select:none}}
-.gh:active{{background:#1c2128;border-color:#1f6feb}}
-.gh h2{{font-size:15px;margin:0;font-weight:600;flex:0 0 auto}}
-.gh .cnt{{font-size:11px;color:#8b949e;background:#21262d;border-radius:999px;padding:1px 7px;flex:0 0 auto}}
-.gh .dsc{{font-size:11.5px;color:#6e7681;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}}
-.gh .arw{{color:#6e7681;font-size:17px;line-height:1;transform:rotate(90deg);transition:transform .18s;flex:0 0 auto;width:14px;text-align:center}}
-.group.collapsed .gh .arw{{transform:rotate(0)}}
-.cards{{padding-top:10px}}
-.group.collapsed .cards{{display:none}}
+.group{{margin:14px 0 20px}}
+.gh{{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px}}
+.gh h2{{font-size:15px;margin:0;font-weight:600}}
+.gh span{{font-size:11.5px;color:#6e7681}}
 .card{{display:flex;align-items:center;gap:12px;background:#161b22;border:1px solid #21262d;border-radius:12px;padding:12px;margin-bottom:10px;text-decoration:none;color:inherit;transition:.15s}}
 .card:active{{background:#1c2128;border-color:#1f6feb}}
 .ico{{width:44px;height:44px;flex:0 0 44px;border-radius:10px;background:linear-gradient(135deg,#1f6feb,#388bfd);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;color:#fff}}
@@ -310,7 +299,7 @@ input#q:focus{{border-color:#1f6feb}}
 .meta{{font-size:11px;color:#6e7681}}
 .dl{{flex:0 0 auto;background:#1f6feb;color:#fff;font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px}}
 .empty{{text-align:center;color:#6e7681;font-size:13px;padding:40px 0;display:none}}
-footer{{text-align:center;color:#6e7681;font-size:11.5px;margin:auto 0 0;padding-top:22px;line-height:1.8}}
+footer{{text-align:center;color:#6e7681;font-size:11.5px;margin-top:22px;line-height:1.8}}
 footer a{{color:#58a6ff;text-decoration:none}}
 </style></head>
 <body>
@@ -318,10 +307,10 @@ footer a{{color:#58a6ff;text-decoration:none}}
   <h1>0513源 · 插件下载</h1>
   <div class="sub">{total} 个插件 · {groups} 个分类 · 更新于 {stamp}</div>
 </header>
-<div class="tip">点分类标题展开插件；点<b>全部</b>一次展开所有分类。<br>下载后：<b>文件 App → 长按 deb → 分享 → 用签名工具打开</b>，即可注入。<br>越狱设备可直接在 Sileo / Zebra 添加源 <b>{repo}</b></div>
+<div class="tip">下载后：<b>文件 App → 长按 deb → 分享 → 用签名工具打开</b>，即可注入。<br>越狱设备可直接在 Sileo / Zebra 添加源 <b>{repo}</b></div>
 <input id="q" type="search" placeholder="搜索插件名 / 包标识">
 <nav class="chips" id="chips">
-    <button class="chip" data-g="*">全部 <b>{total}</b></button>
+    <button class="chip on" data-g="*">全部 <b>{total}</b></button>
 {chips}
 </nav>
 <div id="list">
@@ -338,62 +327,37 @@ footer a{{color:#58a6ff;text-decoration:none}}
       groups=[].slice.call(document.querySelectorAll('.group')),
       q=document.getElementById('q'),
       empty=document.getElementById('empty'),
-      cur=null;   // null=全部收纳；'*'=全部展开；其它=只展开该分类
+      cur='*';
 
-  function paint(){{
-    var v=(q.value||'').trim().toLowerCase(), searching=v.length>0, shown=0;
+  function apply(){{
+    var v=(q.value||'').trim().toLowerCase(), shown=0;
     groups.forEach(function(g){{
-      var name=g.getAttribute('data-g'),
+      var inCat=(cur==='*'||g.getAttribute('data-g')===cur),
           cards=[].slice.call(g.querySelectorAll('.card')),
-          hits=0;
+          vis=0;
       cards.forEach(function(c){{
-        var ok=!searching||c.textContent.toLowerCase().indexOf(v)>-1;
+        var ok=!v||c.textContent.toLowerCase().indexOf(v)>-1;
         c.style.display=ok?'':'none';
-        if(ok) hits++;
+        if(ok) vis++;
       }});
-      var visible=searching?hits>0:true;
-      g.style.display=visible?'':'none';
-      if(visible) shown++;
-      g.classList.toggle('collapsed', searching?false:(cur!=='*'&&cur!==name));
+      var show=inCat&&vis>0;
+      g.style.display=show?'':'none';
+      if(show) shown++;
     }});
-    empty.style.display=(searching&&shown===0)?'block':'none';
-    [].slice.call(chips.querySelectorAll('.chip')).forEach(function(c){{
-      c.classList.toggle('on', c.getAttribute('data-g')===cur);
-    }});
-  }}
-
-  function select(g){{
-    cur=(cur===g)?null:g;
-    paint();
-    if(cur&&cur!=='*'){{
-      for(var i=0;i<groups.length;i++){{
-        if(groups[i].getAttribute('data-g')===cur){{
-          var r=groups[i].getBoundingClientRect();
-          if(r.top>window.innerHeight*0.65) groups[i].scrollIntoView({{behavior:'smooth',block:'start'}});
-          break;
-        }}
-      }}
-    }}
+    empty.style.display=shown?'none':'block';
   }}
 
   chips.addEventListener('click',function(e){{
     var b=e.target;
     while(b&&b!==chips&&!b.classList.contains('chip')) b=b.parentNode;
     if(!b||b===chips) return;
-    select(b.getAttribute('data-g'));
+    [].slice.call(chips.querySelectorAll('.chip')).forEach(function(c){{c.classList.remove('on');}});
+    b.classList.add('on');
+    cur=b.getAttribute('data-g');
+    apply();
   }});
 
-  groups.forEach(function(g){{
-    var h=g.querySelector('.gh');
-    function fire(){{ select(g.getAttribute('data-g')); }}
-    h.addEventListener('click',fire);
-    h.addEventListener('keydown',function(e){{
-      if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){{ e.preventDefault(); fire(); }}
-    }});
-  }});
-
-  q.addEventListener('input',paint);
-  paint();
+  q.addEventListener('input',apply);
 }})();
 </script>
 </body></html>
