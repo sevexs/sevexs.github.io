@@ -307,6 +307,21 @@ Name: QQ彩虹糖
 Author: Hao
 Icon: file:///var/jb/Library/Application%20Support/QQRainbowCandy/icon.png
 
+Package: local.mobilecompiler.svipqd
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Maintainer: Mobile Compiler
+Depends: mobilesubstrate, firmware (>= 15.0)
+Filename: debs/QQ签到-0513_1.0.0_iphoneos-arm64.deb
+Size: 14472
+MD5sum: cc6fc93ef705d4540e66621becb096af
+SHA1: 6ed60d9e27f653089502d4510771dfcf36f015c9
+SHA256: c01e4af8a7d34564cea64d61f6adf90de5e1cb530f5ecd0208fafeb46b150d7c
+SHA512: 4d570af7dcb047b1ce26246ffc8e04c0632cf5dc15f3ea968a9eac1e64886982ef5c7ebd02e3a846f28acca605d043c41f52b1c6eea200cf71940e8ee25fc4fb
+Section: 插件
+Description: Built locally by Mobile Compiler
+Name: SVIPqd
+
 Package: com.be-huge.floating-view
 Architecture: iphoneos-arm64e
 Version: 1.5.8-5
