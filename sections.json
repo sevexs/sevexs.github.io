@@ -19,7 +19,9 @@
     {
       "name": "WeChat",
       "orig": "WeChat",
-      "pkgs": []
+      "pkgs": [
+        "com.xhwy.cellcorner"
+      ]
     }
   ]
 }

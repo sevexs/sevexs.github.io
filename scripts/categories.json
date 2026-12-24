@@ -85,9 +85,7 @@
         "图标",
         "字体"
       ],
-      "packages": [
-        "com.xhwy.cellcorner"
-      ]
+      "packages": []
     },
     {
       "name": "WeChat",
@@ -113,7 +111,8 @@
         "com.0513.wx.wcplugins",
         "com.0513.wx.wclowhurdles",
         "com.0513.wx.biaoqingg",
-        "com.0513.wx.emojibg"
+        "com.0513.wx.emojibg",
+        "com.xhwy.cellcorner"
       ]
     }
   ]
