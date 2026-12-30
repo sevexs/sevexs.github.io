@@ -413,3 +413,20 @@ Description: 分屏，不必太复杂，一切从简即可。
 Name: split-view-pro
 Author: sunshinesong
 TS: sp-sss
+
+Package: com.zuner.lunanoad
+Architecture: iphoneos-arm64
+Version: 1.6
+Maintainer: liwhs
+Installed-Size: 2888
+Depends: mobilesubstrate
+Filename: debs/com.zuner.lunanoad_1.6_iphoneos-arm64.deb
+Size: 1053792
+MD5sum: 1b4219fed3bbe29ae340bd554b2f8ad2
+SHA1: 64c3e4f8f27064be67e4a95690c261c638a1848b
+SHA256: b35571b0c8be3196d6b5ad4cfe0800df726c81f32369ac5edf0a0220b7aa385b
+SHA512: 5b51ba50036978585da9b7a41979ffeafe3774cd08af4a97079195ec0ffffc016071e20096e9a18d8983e60df3e29d9e8ee21dd74b38cae5128f030d24c03432
+Section: 插件
+Description: 禁止开屏广告、秒过激励广告
+Name: LunaNoAd
+Author: Zuner
